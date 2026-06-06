@@ -1,4 +1,5 @@
 #include "GestureDetector.hpp"
+#include "Canvas.hpp"
 #include <opencv2/opencv.hpp>
 
 bool GestureDetector::isFingerUp(const std::vector<Point2>& landmarks, int tipIdx, int knuckleIdx) {
@@ -29,3 +30,12 @@ bool GestureDetector::isPinching(const std::vector<Point2>& landmarks) const{
     double distance = cv::norm(thumbTip - indexTip);
     return distance < 40.0;
 }
+
+bool GestureDetector::isClearing(const std::vector<Point2>& landmarks) {
+    bool upIndex  = landmarks[8].y  < landmarks[6].y;
+    bool upMiddle = landmarks[12].y < landmarks[10].y;
+    bool upRing   = landmarks[16].y < landmarks[14].y;
+    bool upPinky  = landmarks[20].y < landmarks[18].y;
+    return upIndex && upMiddle && upRing && upPinky;
+}
+
