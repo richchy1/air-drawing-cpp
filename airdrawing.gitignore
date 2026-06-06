@@ -1,0 +1,9 @@
+venv/
+build/
+cmake-build-debug/
+cmake-build-release/
+.idea/
+*.o
+*.a
+*.dylib
+.DS_Store
